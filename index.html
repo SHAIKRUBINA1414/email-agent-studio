@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MailMuse · AI Email Studio</title><link rel="stylesheet" href="style.css"></head>
-<body><main><header><span class="eyebrow">✦ &nbsp; MAILMUSE / AI EMAIL STUDIO</span><h1>Thoughtful emails,<br><em>in seconds.</em></h1><p>Write a detailed brief and create a polished, editable email draft.</p></header>
-<section class="workspace"><form id="composer"><h2>01 · Compose a brief</h2>
-<label>Recipient name <input id="recipient" placeholder="e.g. Alex" maxlength="80"></label>
-<label>Topic or subject <input id="topic" required maxlength="200" placeholder="e.g. the project proposal"></label>
-<label>Context and key points <textarea id="context" maxlength="1800" placeholder="Include relevant facts, background, dates or details to mention."></textarea></label>
-<label>Desired action <input id="action" maxlength="250" placeholder="e.g. review the proposal by Friday"></label>
-<div class="split"><label>Purpose <select id="intent"><option value="general">General</option><option value="follow-up">Follow-up</option><option value="meeting">Meeting request</option><option value="thank-you">Thank you</option><option value="announcement">Announcement</option></select></label>
-<label>Tone <select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="concise">Concise</option><option value="formal">Formal</option></select></label></div>
-<div class="split"><label>Length <select id="length"><option value="short">Short</option><option value="standard" selected>Standard</option><option value="detailed">Detailed</option></select></label>
-<label>Sign-off name <input id="sender" maxlength="80" placeholder="Your name"></label></div>
-<label>Generation mode <select id="mode"><option value="strong">Local AI · Qwen 1.5B</option><option value="lite">Local AI · Qwen 0.5B</option><option value="template">Instant template · offline</option></select></label>
-<p class="note">AI downloads from Hugging Face on first use and runs in your browser. The 1.5B model is about 1.8 GB and the 0.5B model about 0.5 GB. Your brief stays on your device. Use a desktop with enough memory.</p>
+<title>MailMuse · Email Studio</title><link rel="stylesheet" href="style.css?v=3"></head>
+<body><main><header><span class="eyebrow">✦ &nbsp; MAILMUSE / EMAIL STUDIO</span><h1>Write a better email.</h1><p>Describe what you need. Get an editable draft in seconds.</p></header>
+<section class="workspace"><form id="composer"><h2>Compose</h2>
+<label>Email topic <input id="topic" required maxlength="200" placeholder="e.g. the project proposal"></label>
+<label>Key points <textarea id="context" maxlength="1800" rows="4" placeholder="Add the details you want included, one per line if helpful."></textarea></label>
+<label>Purpose <select id="intent"><option value="general">General email</option><option value="follow-up">Follow-up</option><option value="meeting">Meeting request</option><option value="thank-you">Thank you</option><option value="announcement">Announcement</option></select></label>
+<div class="split"><label>Tone <select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="concise">Concise</option><option value="formal">Formal</option></select></label>
+<label>Length <select id="length"><option value="short">Short</option><option value="standard" selected>Standard</option><option value="detailed">Detailed</option></select></label></div>
+<details><summary>Optional settings</summary>
+<label>Recipient <input id="recipient" maxlength="80" placeholder="e.g. Alex"></label>
+<label>Desired action <input id="action" maxlength="250" placeholder="e.g. share your feedback by Friday"></label>
+<label>Your name <input id="sender" maxlength="80" placeholder="Your name"></label>
+<label class="check"><input id="use-ai" type="checkbox"> Use local AI model</label>
+<p class="note">Optional AI downloads a model on first use. Leave this off for instant drafts with no model download.</p>
+<label id="model-label" hidden>Model size <select id="model"><option value="lite">Qwen 0.5B · about 0.5 GB</option><option value="strong">Qwen 1.5B · about 1.8 GB</option></select></label>
+</details>
 <button id="generate" type="submit">✦ Generate draft</button></form>
-<section class="result"><h2>02 · Review your draft</h2><p id="status" role="status">Your draft will appear here.</p>
+<section class="result"><h2>Review your draft</h2><p id="status" role="status">Your draft will appear here.</p>
 <div id="draft" hidden><label>Subject <input id="subject"></label><label>Message <textarea id="body" rows="15"></textarea></label>
 <div class="actions"><button id="copy" type="button">Copy draft</button><button id="download" type="button">Download .eml</button></div></div></section></section>
-<footer>GitHub Pages · AI runs locally after model download · Review drafts before use · No emails are sent</footer></main>
-<script src="studio.js?v=2"></script></body></html>
+<footer>Drafts stay in your browser · Review before use · No emails are sent</footer></main>
+<script src="studio.js?v=3"></script></body></html>

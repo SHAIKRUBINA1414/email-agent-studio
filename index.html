@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailMuse · Email Agent Studio</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><span class="eyebrow">✦ &nbsp; MAILMUSE / AGENT STUDIO</span><h1>Thoughtful emails,<br><em>in seconds.</em></h1><p>Turn a brief into a polished, review-ready email draft.</p></header>
+<section class="workspace"><form id="composer"><h2>01 · Compose a brief</h2>
+<label>Recipient name <input id="recipient" placeholder="e.g. Alex" maxlength="80"></label>
+<label>What is the email about? <textarea id="topic" required maxlength="300" placeholder="e.g. the project proposal"></textarea></label>
+<div class="split"><label>Purpose <select id="intent"><option value="general">General</option><option value="follow-up">Follow-up</option><option value="meeting">Meeting request</option><option value="thank-you">Thank you</option><option value="announcement">Announcement</option></select></label>
+<label>Tone <select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="concise">Concise</option></select></label></div>
+<button type="submit">✦ Generate draft</button></form>
+<section class="result"><h2>02 · Review your draft</h2><p id="status" role="status">Your draft will appear here.</p>
+<div id="draft" hidden><label>Subject <input id="subject"></label><label>Message <textarea id="body" rows="10"></textarea></label>
+<div class="actions"><button id="copy" type="button">Copy draft</button><button id="download" type="button">Download .eml</button></div></div></section></section>
+<footer>Static demo · Template-based drafting · No emails are sent · Python CLI and optional local AI model included in the repository.</footer></main>
+<script src="studio.js"></script></body></html>

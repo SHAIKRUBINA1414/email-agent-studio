@@ -2,7 +2,7 @@
 
 A Python email drafting assistant with a responsive browser demo. It plans drafts by purpose and tone, supports CSV batch generation, and can optionally use a locally installed Ollama model for natural-language generation.
 
-**Live demo:** [Open MailMuse Studio](https://shaiqrubina1414.github.io/email-agent-studio/)
+**Live demo:** [Open MailMuse Studio](https://shaikrubina1414.github.io/email-agent-studio/)
 
 ## Features
 

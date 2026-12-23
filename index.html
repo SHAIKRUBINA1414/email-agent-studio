@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MailMuse · Email Agent Studio</title><link rel="stylesheet" href="style.css"></head>
-<body><main><header><span class="eyebrow">✦ &nbsp; MAILMUSE / AGENT STUDIO</span><h1>Thoughtful emails,<br><em>in seconds.</em></h1><p>Turn a brief into a polished, review-ready email draft.</p></header>
+<title>MailMuse · AI Email Studio</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><span class="eyebrow">✦ &nbsp; MAILMUSE / AI EMAIL STUDIO</span><h1>Thoughtful emails,<br><em>in seconds.</em></h1><p>Write a detailed brief and create a polished, editable email draft.</p></header>
 <section class="workspace"><form id="composer"><h2>01 · Compose a brief</h2>
 <label>Recipient name <input id="recipient" placeholder="e.g. Alex" maxlength="80"></label>
-<label>What is the email about? <textarea id="topic" required maxlength="300" placeholder="e.g. the project proposal"></textarea></label>
+<label>Topic or subject <input id="topic" required maxlength="200" placeholder="e.g. the project proposal"></label>
+<label>Context and key points <textarea id="context" maxlength="1800" placeholder="Include relevant facts, background, dates or details to mention."></textarea></label>
+<label>Desired action <input id="action" maxlength="250" placeholder="e.g. review the proposal by Friday"></label>
 <div class="split"><label>Purpose <select id="intent"><option value="general">General</option><option value="follow-up">Follow-up</option><option value="meeting">Meeting request</option><option value="thank-you">Thank you</option><option value="announcement">Announcement</option></select></label>
-<label>Tone <select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="concise">Concise</option></select></label></div>
-<button type="submit">✦ Generate draft</button></form>
+<label>Tone <select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="concise">Concise</option><option value="formal">Formal</option></select></label></div>
+<div class="split"><label>Length <select id="length"><option value="short">Short</option><option value="standard" selected>Standard</option><option value="detailed">Detailed</option></select></label>
+<label>Sign-off name <input id="sender" maxlength="80" placeholder="Your name"></label></div>
+<label>Generation mode <select id="mode"><option value="strong">Local AI · Qwen 1.5B</option><option value="lite">Local AI · Qwen 0.5B</option><option value="template">Instant template · offline</option></select></label>
+<p class="note">AI downloads from Hugging Face on first use and runs in your browser. The 1.5B model is about 1.8 GB and the 0.5B model about 0.5 GB. Your brief stays on your device. Use a desktop with enough memory.</p>
+<button id="generate" type="submit">✦ Generate draft</button></form>
 <section class="result"><h2>02 · Review your draft</h2><p id="status" role="status">Your draft will appear here.</p>
-<div id="draft" hidden><label>Subject <input id="subject"></label><label>Message <textarea id="body" rows="10"></textarea></label>
+<div id="draft" hidden><label>Subject <input id="subject"></label><label>Message <textarea id="body" rows="15"></textarea></label>
 <div class="actions"><button id="copy" type="button">Copy draft</button><button id="download" type="button">Download .eml</button></div></div></section></section>
-<footer>Static demo · Template-based drafting · No emails are sent · Python CLI and optional local AI model included in the repository.</footer></main>
+<footer>GitHub Pages · AI runs locally after model download · Review drafts before use · No emails are sent</footer></main>
 <script src="studio.js"></script></body></html>

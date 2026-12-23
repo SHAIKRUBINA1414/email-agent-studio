@@ -32,7 +32,11 @@ The model is asked for a subject and body in JSON. Invalid output or a model tim
 
 ## Browser demo
 
-GitHub Pages serves the static HTML, CSS and JavaScript demo. It uses the same purpose and tone templates as the Python CLI and runs entirely in the browser. The optional local model is available through the CLI only. To preview the demo locally, open index.html.
+GitHub Pages serves the HTML, CSS and JavaScript demo. The studio now supports a detailed brief, desired action, four tones, three lengths and a sign-off.
+
+The default browser AI uses Qwen2.5-1.5B-Instruct through Transformers.js. A smaller Qwen2.5-0.5B-Instruct option and an instant offline template are also available. AI model files download from Hugging Face on first use, approximately 1.8 GB for the larger model or 0.5 GB for the smaller model. Inference runs on the device. A desktop with sufficient memory and a reliable connection is recommended.
+
+The AI runtime loads from jsDelivr and model weights from Hugging Face. The site itself is hosted on GitHub Pages. The browser demo requires a web server for its worker, so use the live site or serve this folder with `python -m http.server`.
 
 ## Project structure
 
@@ -42,7 +46,9 @@ GitHub Pages serves the static HTML, CSS and JavaScript demo. It uses the same p
     index.html           Browser demo
     style.css            Responsive pastel styling
     studio.js            Browser draft generation and export
+    ai-worker.js         Local browser model inference
 
 ## Scope
 
 MailMuse creates drafts for human review. It does not send emails or connect to an email account. Review generated content before using it.
+
